@@ -7,6 +7,8 @@ import vitLogo from './public/logos/vit.webp';
 
 export const site = {
   wordmark: 'PRAJESH',
+  /** Canonical production origin. SEO metadata, sitemap, robots, and OG tags all derive from this. */
+  url: 'https://prajesh.tech',
   email: 'pg2973@nyu.edu',
   resumeHref: '/resume.pdf',
   blogHref: 'https://blog-praj3sh.web.app',
