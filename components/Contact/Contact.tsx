@@ -7,6 +7,10 @@ import styles from './Contact.module.css';
  * bars); the jade button sends the email. No form. On phones everything sits in
  * one green-black card with smaller type.
  */
+/* Umami event name for a contact link: "Résumé" -> "resume", "GitHub" -> "github" */
+const eventName = (label: string) =>
+  label.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
 export default function Contact() {
   return (
     <section id="contact" className={styles.section} aria-labelledby="contact-h">
@@ -22,7 +26,14 @@ export default function Contact() {
         <ul className={styles.rows}>
           {contactLinks.map((l) => (
             <li key={l.label} data-reveal>
-              <a className={styles.rowLink} href={l.href} target="_blank" rel="noreferrer">
+              <a
+                className={styles.rowLink}
+                href={l.href}
+                target="_blank"
+                rel="noreferrer"
+                data-umami-event={eventName(l.label)}
+                data-umami-event-location="contact"
+              >
                 <span className={styles.rowLabel}>{l.label}</span>
                 <span className={styles.rowValue}>
                   {l.value}
@@ -42,6 +53,8 @@ export default function Contact() {
               <a
                 className={styles.phoneLink}
                 href={l.href}
+                data-umami-event={eventName(l.label)}
+                data-umami-event-location="contact-phone"
                 {...(l.href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noreferrer' })}
               >
                 {l.label}
@@ -53,7 +66,13 @@ export default function Contact() {
           ))}
         </ul>
 
-        <a className={styles.cta} href={contact.ctaHref} data-reveal>
+        <a
+          className={styles.cta}
+          href={contact.ctaHref}
+          data-reveal
+          data-umami-event="email"
+          data-umami-event-location="contact"
+        >
           {site.email}
           <span className={styles.arrow} aria-hidden="true">
             →

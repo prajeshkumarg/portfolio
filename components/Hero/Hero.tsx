@@ -26,7 +26,9 @@ export default function Hero() {
         <ul>
           {heroNav.map((l) => (
             <li key={l.label}>
-              <a href={l.href}>{l.label}</a>
+              <a href={l.href} data-umami-event="nav" data-umami-event-target={l.label}>
+                {l.label}
+              </a>
             </li>
           ))}
         </ul>
@@ -55,10 +57,15 @@ export default function Hero() {
       </div>
 
       <div className={styles.actions} data-hero-lede data-hero-exit data-star-avoid>
-        <a className={styles.cta} href={nowCopy.ctaHref}>
+        <a className={styles.cta} href={nowCopy.ctaHref} data-umami-event="see-my-work">
           {nowCopy.ctaLabel}
         </a>
-        <a className={styles.quiet} href={site.resumeHref}>
+        <a
+          className={styles.quiet}
+          href={site.resumeHref}
+          data-umami-event="resume"
+          data-umami-event-location="hero"
+        >
           {nowCopy.resumeLabel}
         </a>
       </div>
