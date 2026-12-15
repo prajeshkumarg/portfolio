@@ -103,6 +103,47 @@ The page is server-rendered markup and CSS; motion is layered on by client compo
 >   Contact · Footer. There is no Nav component (the hero has its own top bar) and
 >   no Writing section; the blog is a link in the hero bar and Contact.
 
+## Blog (`/blog`)
+
+Posts are MDX files in git; there is no database. Keystatic is an optional editor
+over the same files.
+
+- **A post** is `content/blog/<slug>/index.mdx`. Frontmatter: `title`, `summary`
+  (one line), `publishedAt` (YYYY-MM-DD), optional `updatedAt`, `tags` (list),
+  `draft` (bool), optional `cover`. The folder name is the URL slug. Images live in
+  `public/blog/<slug>/` and are referenced as `/blog/<slug>/name.png`.
+- **MDX components** (declared in `keystatic.config.ts` so the editor understands
+  them, rendered in `components/Blog/mdx.tsx`): `<YouTube id="…" start={14} />` and
+  `<ImageGrid>` (images side by side, each separated by a blank line). Images show
+  their alt text as a caption. A new component must be added in both places.
+- **Visibility:** live = `draft: false` AND `publishedAt` is today or earlier.
+  `next build` only sees live posts (pages, tag pages, RSS, sitemap, share images);
+  `npm run dev` shows drafts and scheduled posts with a badge. A scheduled post goes
+  live on the first build on/after its date: add a Netlify build hook and call it
+  daily (e.g. a GitHub Actions cron `curl -X POST <hook url>`).
+- **Writing a post:** either create the folder + `index.mdx` by hand, or run
+  `npm run dev` and open `localhost:3000/keystatic` → Blog posts → Add. Untick
+  Draft, commit and push to publish.
+- **Keystatic storage** is local (edits files on disk), so `/keystatic` and
+  `/api/keystatic` return 404 in production. To edit from anywhere, set
+  `NEXT_PUBLIC_KEYSTATIC_STORAGE=github` and follow Keystatic's GitHub-mode setup
+  (it creates a GitHub app and asks for `KEYSTATIC_GITHUB_CLIENT_ID`,
+  `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`,
+  `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` in Netlify).
+- **Pages:** `app/blog/layout.tsx` (top bar + site footer, no starfield),
+  `app/blog/page.tsx` (list by year), `app/blog/[slug]` (title over a three-column
+  grid: numbered h2 table of contents on the left, sticky, current section in jade
+  via `components/Blog/Toc.tsx`; ~66ch body; metadata on the right. ≤1100px the
+  metadata becomes a line under the title; ≤760px one column with a `<details>`
+  contents list), `app/blog/tags/[tag]`, `app/blog/rss.xml`, and a per-post
+  `opengraph-image`. Data comes from `lib/blog.ts` (Keystatic reader + reading time +
+  h2 extraction that matches rehype-slug ids). Chrome copy is `blogCopy` in
+  `content.ts`. Code is highlighted at build time (rehype-pretty-code, vitesse-dark).
+- **Blog-only exceptions to the house rules:** 1px `--hairline` rules between rows,
+  numbered contents entries, and `--font-code` (system monospace) for code.
+- **Old blog:** `site.oldBlogHref` (Firebase, Hugo) redirects to `/blog`; the
+  redirect config lives in that repo's `firebase.json`.
+
 > **History — the notes below describe older branches, not `taste-folio`.**
 
 > **Branch `experiment/zoom-folio` (current direction)** — a complete editorial

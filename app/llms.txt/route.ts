@@ -33,7 +33,7 @@ function build(): string {
   lines.push(`- [Portfolio](${site.url})`);
   lines.push(`- [GitHub](${site.githubHref})`);
   lines.push(`- [LinkedIn](${site.linkedinHref})`);
-  lines.push(`- [Blog](${site.blogHref})`);
+  lines.push(`- [Blog](${site.url}${site.blogHref})`);
   lines.push(`- [Résumé](${site.url}${site.resumeHref})`);
   lines.push(`- Email: ${site.email}`);
   lines.push('');

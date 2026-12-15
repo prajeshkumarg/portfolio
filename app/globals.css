@@ -9,6 +9,10 @@
  * House rules enforced by the skill's inspector: no gradients, no glass, no
  * shadows at rest (bar the hero cards, --shadow-hero-rest), no eyebrows, no mono, no index numbers, no thin rules,
  * no styled accent word, two lines max on every headline.
+ *
+ * Blog exceptions (/blog): 1px --hairline rules between list rows and metadata
+ * rows, numbered table-of-contents entries (the sections are a real sequence),
+ * and a system monospace (--font-code) for code only.
  */
 
 :root {
@@ -60,6 +64,8 @@
 
   /* ---- type: Switzer, one face ---- */
   --font: 'Switzer', system-ui, -apple-system, sans-serif;
+  /* code only (blog posts): the system monospace, no extra web font */
+  --font-code: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
 
   /* six steps — one very large, one small, little between; --step-small is for
    quiet chrome (footer, nav) only, card text starts at --step-card */

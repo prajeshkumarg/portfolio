@@ -11,7 +11,9 @@ export const site = {
   url: 'https://prajesh.tech',
   email: 'prajeshkumarg@gmail.com',
   resumeHref: '/resume.pdf',
-  blogHref: 'https://blog-praj3sh.web.app',
+  blogHref: '/blog',
+  /** The old Hugo blog; its pages redirect to /blog (see CLAUDE.md, Blog). */
+  oldBlogHref: 'https://blog-praj3sh.web.app',
   githubHref: 'https://github.com/prajeshkumarg',
   linkedinHref: 'https://linkedin.com/in/prajeshkumarg',
   copyright: '© 2026 Prajesh Kumar Ganesh Kumar',
@@ -223,7 +225,7 @@ export const education: Education[] = [
 export const writing = {
   title: 'Notes on compilers and systems',
   body: 'I write about MLIR dialect design, dataflow analysis, and the CTF challenges I work through with OSIRIS Lab.',
-  linkLabel: 'blog-praj3sh ↗',
+  linkLabel: 'prajesh.tech/blog ↗',
   href: site.blogHref,
 };
 
@@ -241,7 +243,7 @@ export const contactLinks = [
   { label: 'Résumé', value: 'resume.pdf', href: site.resumeHref },
   { label: 'GitHub', value: 'prajeshkumarg', href: site.githubHref },
   { label: 'LinkedIn', value: 'in/prajeshkumarg', href: site.linkedinHref },
-  { label: 'Blog', value: 'blog-praj3sh', href: site.blogHref },
+  { label: 'Blog', value: 'prajesh.tech/blog', href: site.blogHref },
 ];
 
 /** The phone's single row of contact links (each a 44px tap target). */
@@ -251,3 +253,25 @@ export const contactRow = [
   { label: 'LinkedIn', href: site.linkedinHref },
   { label: 'Email', href: `mailto:${site.email}` },
 ];
+
+/** Blog chrome copy (/blog, posts, tag pages, RSS). Post content lives in content/blog/. */
+export const blogCopy = {
+  title: 'Writing',
+  intro: 'Notes on systems, security, and the occasional song.',
+  home: 'Prajesh Kumar',
+  allPosts: 'All posts',
+  rss: 'RSS',
+  tocLabel: 'On this page',
+  published: 'Published',
+  updated: 'Updated',
+  reading: 'Reading time',
+  tags: 'Tags',
+  minRead: (n: number) => `${n} min read`,
+  tagTitle: (tag: string) => `Tagged “${tag}”`,
+  tagCount: (n: number) => (n === 1 ? '1 post' : `${n} posts`),
+  previous: 'Previous',
+  next: 'Next',
+  draft: 'Draft',
+  scheduled: 'Scheduled',
+  empty: 'Nothing published yet.',
+};

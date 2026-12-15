@@ -1,0 +1,186 @@
+/* Blog shell + post list. Same tokens as the home page; the blog is allowed
+   1px --hairline rules between rows (an exception to the house rule, which
+   keeps long lists scannable). */
+
+/* ---- top bar ---- */
+.bar {
+  position: relative;
+  z-index: 2;
+}
+
+.barInner {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: clamp(20px, 3.5vw, 36px);
+  font-size: var(--step-small);
+}
+
+.home {
+  font-weight: 600;
+  color: var(--ink);
+  transition: color var(--t-fast) var(--ease-out);
+}
+
+.barLinks {
+  display: flex;
+  gap: clamp(16px, 2vw, 28px);
+  color: var(--muted);
+}
+
+.home:hover,
+.barLinks a:hover {
+  color: var(--accent);
+}
+
+.barLinks a {
+  transition: color var(--t-fast) var(--ease-out);
+}
+
+.main {
+  padding-bottom: clamp(64px, 10vh, 120px);
+}
+
+/* ---- index / tag page heading ---- */
+.pageHead {
+  padding-block: clamp(32px, 8vh, 96px) clamp(40px, 7vh, 80px);
+}
+
+.pageTitle {
+  font-size: var(--step-mid);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.pageIntro {
+  margin-top: 16px;
+  max-width: 52ch;
+  color: var(--muted);
+  font-size: var(--step-body);
+}
+
+.empty {
+  color: var(--muted);
+}
+
+/* ---- the list: years on the left, posts on the right ---- */
+.years {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 6vh, 72px);
+}
+
+.year {
+  display: grid;
+  grid-template-columns: minmax(80px, 160px) minmax(0, 1fr);
+  column-gap: clamp(16px, 4vw, 64px);
+}
+
+.yearLabel {
+  padding-top: 22px;
+  color: var(--muted);
+  font-size: var(--step-small);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.rows {
+  max-width: 860px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  column-gap: 20px;
+  padding-block: 22px;
+  border-top: 1px solid var(--hairline);
+}
+
+.row:last-child {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.date {
+  padding-top: 0.3em;
+  color: var(--muted);
+  font-size: var(--step-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.rowMain {
+  min-width: 0;
+}
+
+.rowTitle {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: var(--ink);
+  font-size: var(--step-lead);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  transition: color var(--t-fast) var(--ease-out);
+}
+
+.rowTitle:hover,
+.rowTitle:focus-visible {
+  color: var(--accent);
+}
+
+.summary {
+  margin-top: 6px;
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: var(--step-card);
+  line-height: 1.55;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 10px;
+  font-size: var(--step-small);
+  color: var(--muted);
+}
+
+.tags a {
+  transition: color var(--t-fast) var(--ease-out);
+}
+
+.tags a:hover {
+  color: var(--accent);
+}
+
+.badge {
+  padding: 2px 8px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: var(--step-small);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+@media (max-width: 760px) {
+  .year {
+    grid-template-columns: 1fr;
+  }
+
+  .yearLabel {
+    padding: 0 0 10px;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+    row-gap: 4px;
+  }
+
+  .date {
+    padding-top: 0;
+  }
+}

@@ -11,6 +11,10 @@ import styles from './Contact.module.css';
 const eventName = (label: string) =>
   label.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
+/* External links and the résumé PDF open in a new tab; in-site pages (/blog) and mailto stay put. */
+const newTab = (href: string) =>
+  /^https?:\/\//.test(href) || href.endsWith('.pdf') ? { target: '_blank', rel: 'noreferrer' } : {};
+
 export default function Contact() {
   return (
     <section id="contact" className={styles.section} aria-labelledby="contact-h">
@@ -29,8 +33,7 @@ export default function Contact() {
               <a
                 className={styles.rowLink}
                 href={l.href}
-                target="_blank"
-                rel="noreferrer"
+                {...newTab(l.href)}
                 data-umami-event={eventName(l.label)}
                 data-umami-event-location="contact"
               >
@@ -55,7 +58,7 @@ export default function Contact() {
                 href={l.href}
                 data-umami-event={eventName(l.label)}
                 data-umami-event-location="contact-phone"
-                {...(l.href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noreferrer' })}
+                {...newTab(l.href)}
               >
                 {l.label}
                 <span className={styles.rowArrow} aria-hidden="true">
