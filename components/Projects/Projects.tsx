@@ -42,6 +42,8 @@ export default function Projects() {
                     href={p.href}
                     target="_blank"
                     rel="noreferrer"
+                    data-umami-event="project"
+                    data-umami-event-project={p.title}
                     data-active={i === active ? 'true' : undefined}
                     onMouseEnter={() => setActive(i)}
                     onFocus={() => setActive(i)}
@@ -93,6 +95,8 @@ export default function Projects() {
                     href={p.href}
                     target="_blank"
                     rel="noreferrer"
+                    data-umami-event="project"
+                    data-umami-event-project={p.title}
                     aria-label={`${p.title}: ${p.linkLabel}`}
                   >
                     <span aria-hidden="true">↗</span>

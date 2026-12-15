@@ -64,6 +64,8 @@ export default function HeroCard({ item }: { item: NowItem }) {
       href={item.href}
       target="_blank"
       rel="noreferrer"
+      data-umami-event="building-now"
+      data-umami-event-project={item.name}
       style={style}
       {...pointer}
     >

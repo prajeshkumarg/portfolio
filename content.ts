@@ -9,7 +9,7 @@ export const site = {
   wordmark: 'PRAJESH',
   /** Canonical production origin. SEO metadata, sitemap, robots, and OG tags all derive from this. */
   url: 'https://prajesh.tech',
-  email: 'pg2973@nyu.edu',
+  email: 'prajeshkumarg@gmail.com',
   resumeHref: '/resume.pdf',
   blogHref: 'https://blog-praj3sh.web.app',
   githubHref: 'https://github.com/prajeshkumarg',

@@ -11,7 +11,9 @@ export default function Footer() {
         <div className={styles.meta}>
           <p>{site.copyright}</p>
           <p className={styles.credit}>
-            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <a href={`mailto:${site.email}`} data-umami-event="email" data-umami-event-location="footer">
+              {site.email}
+            </a>
           </p>
         </div>
       </div>

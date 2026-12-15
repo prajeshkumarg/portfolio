@@ -83,6 +83,10 @@ const personSchema = {
 
 const umamiWebsiteId = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
 const umamiSrc = process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL;
+/* Only count visits on the real domain: deploy previews, branch deploys and
+   localhost load the script but Umami ignores them. */
+const umamiHost = new URL(site.url).hostname;
+const umamiDomains = `${umamiHost},www.${umamiHost}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -105,7 +109,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Umami: privacy-friendly, cookieless analytics. Loads only when both
             env vars are set, so local/dev builds stay untracked. */}
         {umamiWebsiteId && umamiSrc ? (
-          <Script src={umamiSrc} data-website-id={umamiWebsiteId} strategy="afterInteractive" />
+          <Script
+            src={umamiSrc}
+            data-website-id={umamiWebsiteId}
+            data-domains={umamiDomains}
+            strategy="afterInteractive"
+          />
         ) : null}
       </body>
     </html>
