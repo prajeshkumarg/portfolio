@@ -14,7 +14,6 @@ export default function BlogLayout({ children }: { children: React.ReactNode }) 
           </Link>
           <nav className={styles.barLinks} aria-label="Blog">
             <Link href={site.blogHref}>{blogCopy.title}</Link>
-            <a href={`${site.blogHref}/rss.xml`}>{blogCopy.rss}</a>
           </nav>
         </div>
       </header>

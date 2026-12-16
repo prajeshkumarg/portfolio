@@ -135,7 +135,8 @@ over the same files.
   grid: numbered h2 table of contents on the left, sticky, current section in jade
   via `components/Blog/Toc.tsx`; ~66ch body; metadata on the right. ≤1100px the
   metadata becomes a line under the title; ≤760px one column with a `<details>`
-  contents list), `app/blog/tags/[tag]`, `app/blog/rss.xml`, and a per-post
+  contents list), `app/blog/tags/[tag]`, `app/blog/rss.xml` (not linked in the
+  UI; readers find it via the `<link rel="alternate">` on /blog), and a per-post
   `opengraph-image`. Data comes from `lib/blog.ts` (Keystatic reader + reading time +
   h2 extraction that matches rehype-slug ids). Chrome copy is `blogCopy` in
   `content.ts`. Code is highlighted at build time (rehype-pretty-code, vitesse-dark).

@@ -260,7 +260,6 @@ export const blogCopy = {
   intro: 'Notes on systems, security, and the occasional song.',
   home: 'Prajesh Kumar',
   allPosts: 'All posts',
-  rss: 'RSS',
   tocLabel: 'On this page',
   published: 'Published',
   updated: 'Updated',
