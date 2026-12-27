@@ -1,9 +1,14 @@
 /*
- * Splat renderer — the Gaussian-splat rasterization pipeline, on the CPU:
- *   3D Gaussians (position · covariance · colour) → projected to 2D screen
- *   ellipses → binned into screen tiles and depth-sorted → per-tile sorted
- *   lists → tiles alpha-blended front to back in parallel → image.
- * Key idea: the blending runs tile by tile across CPU cores.
+ * fork-join-splat — the five-stage CPU rasterizer from the repo
+ * (github.com/prajeshkumarg/fork-join-splat, src/par/render.cpp), each stage a
+ * ParlayLib fork-join step:
+ *   trained 3DGS scene (.ply Gaussians + cameras.json)
+ *   → project + cull      (parlay::tabulate, then filter; keeps the .ply order)
+ *   → bin into tiles      (count tiles per Gaussian, scan to offsets, parallel write)
+ *   → sort records        (parlay::sort on key = tile << 32 | depth bits, ties by id)
+ *   → blend per tile      (parallel_for, one task per 16×16 tile, no write conflicts)
+ *   → image, bit-identical to the sequential baseline.
+ * Key idea (highlighted): the per-tile fork-join blend.
  */
 
 import { ArrowDefs, Edge, Node } from './primitives';
@@ -12,33 +17,33 @@ const M = 'sr-arrow';
 
 export default function SplatRenderer() {
   return (
-    <svg viewBox="0 0 800 500" role="img" aria-label="Splat renderer architecture">
-      <title>Splat renderer architecture</title>
+    <svg viewBox="0 0 800 500" role="img" aria-label="fork-join-splat architecture">
+      <title>fork-join-splat architecture</title>
       <ArrowDefs id={M} />
 
-      {/* input: the 3D Gaussians */}
-      <Node x={24} y={24} w={236} h={76} role="input" label="3D Gaussians" sub="position · covariance · colour" />
+      {/* input: a trained 3DGS scene */}
+      <Node x={24} y={24} w={236} h={76} role="input" label="Trained 3DGS scene" sub=".ply Gaussians + cameras" />
 
-      {/* projection to screen space */}
-      <Node x={300} y={24} w={236} h={76} role="processing" label="Project to 2D" sub="covariance → screen ellipse" />
+      {/* project every Gaussian, keep the visible ones */}
+      <Node x={300} y={24} w={236} h={76} role="processing" label="Project + cull" sub="parallel map + filter" />
 
-      {/* binning + sort */}
-      <Node x={300} y={168} w={236} h={76} role="processing" label="Tile binning" sub="screen tiles · depth sort" />
+      {/* bin into 16x16 tiles */}
+      <Node x={576} y={24} w={200} h={76} role="processing" label="Bin into tiles" sub="count · scan · write" />
 
-      {/* the per-tile lists */}
-      <Node x={576} y={168} w={200} h={76} role="storage" label="Per-tile lists" sub="sorted splats" />
+      {/* sort the (tile, depth) records */}
+      <Node x={576} y={168} w={200} h={76} role="storage" label="Sort records" sub="by tile, depth, id" />
 
-      {/* key idea: parallel blending across CPU cores */}
-      <Node x={24} y={312} w={512} h={80} role="key" label="Parallel tile blending" sub="front-to-back alpha, tiles across CPU cores" />
+      {/* key idea: blend, one fork-join task per tile */}
+      <Node x={24} y={312} w={512} h={80} role="key" label="Blend per tile" sub="one fork-join task per 16×16 tile" />
 
       {/* output */}
-      <Node x={576} y={312} w={200} h={80} role="output" label="Rendered image" />
+      <Node x={576} y={312} w={200} h={80} role="output" label="Image" sub="bit-identical to seq" />
 
       {/* edges */}
       <Edge d="M260 62 L300 62" markerId={M} />
-      <Edge d="M418 100 L418 168" markerId={M} />
-      <Edge d="M536 206 L576 206" markerId={M} />
-      <Edge d="M676 244 L676 276 L420 276 L420 312" markerId={M} />
+      <Edge d="M536 62 L576 62" markerId={M} />
+      <Edge d="M676 100 L676 168" markerId={M} />
+      <Edge d="M676 244 L676 276 L280 276 L280 312" markerId={M} />
       <Edge d="M536 352 L576 352" markerId={M} />
     </svg>
   );

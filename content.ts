@@ -164,12 +164,12 @@ export const projects: Project[] = [
     diagram: 'anylang',
   },
   {
-    // TODO: add the stack (tags) and the repo link (href) when it is public
-    tags: [],
-    title: 'Splat renderer',
-    short: 'CPU renderer for Gaussian splats',
-    body: 'A parallel CPU renderer for 3D Gaussian splats.',
+    tags: ['C++17', 'ParlayLib', 'Fork-join', '3D Gaussian splatting'],
+    title: 'fork-join-splat',
+    short: 'Parallel Gaussian splat renderer',
+    body: 'A parallel CPU renderer for 3D Gaussian splats, ported from the reference CUDA rasterizer into C++ and ParlayLib. Five fork-join stages project, cull, bin, sort and blend, one task per 16×16 tile, and the image is bit-identical to the sequential baseline.',
     linkLabel: 'github ↗',
+    href: 'https://github.com/prajeshkumarg/fork-join-splat',
     diagram: 'splat-renderer',
   },
 ];
