@@ -30,7 +30,14 @@
 import { useEffect, useRef } from 'react';
 import styles from './StarField.module.css';
 
-export default function StarField({ scope = 'viewport' }: { scope?: 'viewport' | 'host' }) {
+export default function StarField({
+  scope = 'viewport',
+  density = 1,
+}: {
+  scope?: 'viewport' | 'host';
+  /** Multiplies the background star count (e.g. 0.35 for a thin sky behind long reading). */
+  density?: number;
+}) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -102,7 +109,7 @@ export default function StarField({ scope = 'viewport' }: { scope?: 'viewport' |
       const next: Star[] = [];
       const rng = mulberry32(31337); // same seed every build -> a stable field
       const phone = W <= 600; // fewer stars on phones
-      const COUNT = host ? 0 : Math.round((H / 10) * (phone ? 1.0 : 2.2)); // the host scope only adds the scene cluster
+      const COUNT = host ? 0 : Math.round((H / 10) * (phone ? 1.0 : 2.2) * density); // the host scope only adds the scene cluster
       for (let i = 0; i < COUNT; i++) {
         // allow stars across the full width (incl. the centre gap); only nudge a
         // small share out of the middle so the field is even, not segregated.
@@ -254,7 +261,7 @@ export default function StarField({ scope = 'viewport' }: { scope?: 'viewport' |
       clearTimeout(t2);
       clearTimeout(t3);
     };
-  }, [scope]);
+  }, [scope, density]);
 
   return (
     <canvas

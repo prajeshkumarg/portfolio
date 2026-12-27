@@ -130,7 +130,7 @@ over the same files.
   (it creates a GitHub app and asks for `KEYSTATIC_GITHUB_CLIENT_ID`,
   `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`,
   `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` in Netlify).
-- **Pages:** `app/blog/layout.tsx` (the home page's fixed starfield, top bar + site footer),
+- **Pages:** `app/blog/layout.tsx` (the home page's fixed starfield via `components/Blog/BlogStars`, thinned to 35% on post pages; top bar + site footer),
   `app/blog/page.tsx` (list by year), `app/blog/[slug]` (title over a three-column
   grid: numbered h2 table of contents on the left, sticky, current section in jade
   via `components/Blog/Toc.tsx`; ~66ch body; metadata on the right. ≤1100px the
