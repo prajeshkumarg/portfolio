@@ -132,8 +132,7 @@
 }
 
 .summary {
-  margin-top: 6px;
-  max-width: 62ch;
+  margin-top: 6px; /* runs to the end of the row, like the rule above it */
   color: var(--muted);
   font-size: var(--step-card);
   line-height: 1.55;
