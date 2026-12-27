@@ -40,7 +40,8 @@ export type Project = {
   short: string;
   body: string;
   linkLabel: string;
-  href: string;
+  /** Omit when there is no public link yet: the row then has no ↗ and is not a link. */
+  href?: string;
   /**
    * The architecture diagram shown beside the project — an inline SVG React
    * component keyed here and resolved through components/Projects/diagrams.

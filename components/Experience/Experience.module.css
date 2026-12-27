@@ -90,7 +90,7 @@
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1;
-  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-size: calc(clamp(1.5rem, 2.2vw, 2rem) * var(--type-scale, 1));
 }
 
 .role {

@@ -47,7 +47,9 @@ function build(): string {
 
   lines.push('## Projects');
   for (const p of projects) {
-    lines.push(`- [${p.title}](${p.href}) — ${p.short}. ${p.body} Stack: ${p.tags.join(', ')}.`);
+    const name = p.href ? `[${p.title}](${p.href})` : p.title;
+    const stack = p.tags.length ? ` Stack: ${p.tags.join(', ')}.` : '';
+    lines.push(`- ${name} — ${p.short}. ${p.body}${stack}`);
   }
   lines.push('');
 

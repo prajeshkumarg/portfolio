@@ -58,7 +58,7 @@
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.05;
-  font-size: clamp(1.375rem, 2.6vw, 2rem);
+  font-size: calc(clamp(1.375rem, 2.6vw, 2rem) * var(--type-scale, 1));
 }
 
 .inst {

@@ -7,11 +7,13 @@ import type { ComponentType } from 'react';
 import RepoScout from './RepoScout';
 import MiniTensorCompiler from './MiniTensorCompiler';
 import AnyLang from './AnyLang';
+import SplatRenderer from './SplatRenderer';
 
-export type DiagramKey = 'repo-scout' | 'mini-tensor-compiler' | 'anylang';
+export type DiagramKey = 'repo-scout' | 'mini-tensor-compiler' | 'anylang' | 'splat-renderer';
 
 export const diagrams: Record<DiagramKey, ComponentType> = {
   'repo-scout': RepoScout,
   'mini-tensor-compiler': MiniTensorCompiler,
   anylang: AnyLang,
+  'splat-renderer': SplatRenderer,
 };

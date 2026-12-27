@@ -46,7 +46,6 @@ export type SectionKey = keyof typeof sections;
 export const now: Now = {
   items: [
     { id: 'psp', name: 'PSP-Infer', line: 'Getting a small LLM to run on a 2008 handheld.', art: 'psp' },
-    { id: 'splat', name: 'Splat renderer', line: 'A parallel CPU renderer for 3D Gaussian splats.', art: 'splat' },
   ],
 };
 
@@ -163,6 +162,15 @@ export const projects: Project[] = [
     linkLabel: 'github ↗',
     href: 'https://github.com/prajeshkumarg/anylang',
     diagram: 'anylang',
+  },
+  {
+    // TODO: add the stack (tags) and the repo link (href) when it is public
+    tags: [],
+    title: 'Splat renderer',
+    short: 'CPU renderer for Gaussian splats',
+    body: 'A parallel CPU renderer for 3D Gaussian splats.',
+    linkLabel: 'github ↗',
+    diagram: 'splat-renderer',
   },
 ];
 
