@@ -101,9 +101,9 @@
   }
 }
 
-/* description under the diagram: muted, comfortable measure, 2–3 lines */
+/* description under the diagram: muted, running the full width of the diagram */
 .caption {
-  max-width: 52ch;
+  max-width: none;
   color: var(--muted);
   font-size: var(--step-body);
   line-height: 1.5;

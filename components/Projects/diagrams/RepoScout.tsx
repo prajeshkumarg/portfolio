@@ -44,6 +44,8 @@ function IconNode({
   const titleY = sub ? y + h / 2 - 5 : y + h / 2 + 1;
   return (
     <g>
+      {/* opaque backing, so the starfield never shows through a node */}
+      <rect x={x} y={y} width={w} height={h} rx="10" fill="var(--bg)" />
       <rect
         x={x}
         y={y}
@@ -51,7 +53,7 @@ function IconNode({
         height={h}
         rx="10"
         fill={color}
-        fillOpacity="0.12"
+        fillOpacity="0.2"
         stroke={color}
         strokeWidth="1.5"
         className={isKey ? 'vizKeyNode' : undefined}

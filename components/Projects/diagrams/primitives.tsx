@@ -22,7 +22,7 @@ const ROLE_VAR: Record<Role, string> = {
   'key-lava': 'var(--viz-lava)',
 };
 
-/** A rounded-rect node: 1.5px stroke in the role colour, fill at ~12% of it. */
+/** A rounded-rect node: opaque --bg backing, then the role colour at 20% with a 1.5px stroke. */
 export function Node({
   x,
   y,
@@ -48,6 +48,8 @@ export function Node({
   const labelY = sub ? y + h / 2 - 3 : y + h / 2 + 1;
   return (
     <g className={className}>
+      {/* opaque backing, so the starfield never shows through a node */}
+      <rect x={x} y={y} width={w} height={h} rx="10" fill="var(--bg)" />
       <rect
         x={x}
         y={y}
@@ -55,7 +57,7 @@ export function Node({
         height={h}
         rx="10"
         fill={color}
-        fillOpacity="0.12"
+        fillOpacity="0.2"
         stroke={color}
         strokeWidth="1.5"
         className={isKey ? 'vizKeyNode' : undefined}
