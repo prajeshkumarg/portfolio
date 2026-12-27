@@ -12,64 +12,9 @@
  * style (stroked, in the node's role colour) and the shared --viz-* palette.
  */
 
-import { ArrowDefs, Edge } from './primitives';
+import { ArrowDefs, Edge, IconNode } from './primitives';
 
 const M = 'sr-arrow';
-
-/* ---- a role-coloured node with an inline icon, title and sub-label ---- */
-function IconNode({
-  x,
-  y,
-  w,
-  h,
-  color,
-  title,
-  sub,
-  icon,
-  isKey,
-}: {
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-  color: string;
-  title: string;
-  sub?: string;
-  icon: React.ReactNode;
-  isKey?: boolean;
-}) {
-  const tx = x + 58; // text starts to the right of the icon
-  const titleY = sub ? y + h / 2 - 5 : y + h / 2 + 1;
-  return (
-    <g>
-      {/* opaque backing, so the starfield never shows through a node */}
-      <rect x={x} y={y} width={w} height={h} rx="10" fill="var(--bg)" />
-      <rect
-        x={x}
-        y={y}
-        width={w}
-        height={h}
-        rx="10"
-        fill={color}
-        fillOpacity="0.2"
-        stroke={color}
-        strokeWidth="1.5"
-        className={isKey ? 'vizKeyNode' : undefined}
-      />
-      <g transform={`translate(${x + 18}, ${y + h / 2 - 14})`} stroke={color} fill="none" strokeWidth="1.8">
-        {icon}
-      </g>
-      <text x={tx} y={titleY} fill="var(--ink)" fontSize="18" fontWeight="600" dominantBaseline="middle">
-        {title}
-      </text>
-      {sub ? (
-        <text x={tx} y={y + h / 2 + 17} fill="var(--muted)" fontSize="14.5" dominantBaseline="middle">
-          {sub}
-        </text>
-      ) : null}
-    </g>
-  );
-}
 
 /* ---- iconography, drawn in a 28×28 box ---- */
 

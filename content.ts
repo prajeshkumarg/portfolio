@@ -146,6 +146,15 @@ export const projects: Project[] = [
     diagram: 'repo-scout',
   },
   {
+    tags: ['Python', 'FastAPI', 'vLLM', 'QLoRA', 'Llama 3.1', 'Slurm'],
+    title: 'Affinity-Router',
+    short: 'Cache-aware multi-LoRA routing',
+    body: 'A routing proxy for multi-LoRA LLM serving: one Llama 3.1 8B with finance and coding adapters on two A100s behind vLLM. New chats go to the less busy GPU, and follow-up turns go back to the GPU holding their prefix cache. Across 554K measured requests it met or beat a static per-domain split at every traffic mix: on coding-heavy traffic 86% of requests met the latency SLO versus 15%, and two GPUs gave 1.83× the capacity of one.',
+    linkLabel: 'github ↗',
+    href: 'https://github.com/prajeshkumarg/Affinity-Router',
+    diagram: 'affinity-router',
+  },
+  {
     tags: ['C++', 'MLIR', 'LLVM', 'JIT'],
     title: 'MiniTensorCompiler',
     short: 'Tensor language to LLVM',
