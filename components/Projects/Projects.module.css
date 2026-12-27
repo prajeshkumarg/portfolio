@@ -19,10 +19,19 @@
   align-items: start;
 }
 
-/* left: the index of names */
+/* left: the index of names — a window of five rows (Projects.tsx sets the
+   max-height) that the carousel scrolls; it can also be scrolled by hand */
 .list {
+  position: relative; /* rows' offsetTop is measured from the list */
   display: flex;
   flex-direction: column;
+  overflow-y: auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+
+.list::-webkit-scrollbar {
+  display: none;
 }
 
 .item {
@@ -159,6 +168,12 @@
   .split {
     grid-template-columns: 1fr;
     gap: 0;
+  }
+
+  /* no window below 860px: every row, with its inline diagram, in full */
+  .list {
+    max-height: none !important;
+    overflow: visible;
   }
 
   /* no sticky preview on phone — each row shows its own diagram inline */
