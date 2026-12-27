@@ -80,15 +80,6 @@
   gap: 18px;
 }
 
-/* the preview (diagram + description + stack) sits on a solid green-black card,
-   like the Experience cards, so the starfield never runs through the text */
-.previewInner,
-.inline {
-  padding: clamp(20px, 2vw, 28px);
-  background: var(--surface);
-  border-radius: var(--radius-card-hero);
-}
-
 /* the diagram fills the card */
 .viz {
   width: 100%;
@@ -110,10 +101,11 @@
   }
 }
 
-/* description under the diagram: muted, running the full width of the diagram */
+/* description under the diagram: bright bone ink (reads over the starfield),
+   running the full width of the diagram */
 .caption {
   max-width: none;
-  color: var(--muted);
+  color: var(--ink);
   font-size: var(--step-body);
   line-height: 1.5;
 }
