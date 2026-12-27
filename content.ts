@@ -155,6 +155,15 @@ export const projects: Project[] = [
     diagram: 'affinity-router',
   },
   {
+    tags: ['Python', 'FastAPI', 'Gemini', 'Depth Anything V2', 'MediaPipe', 'Cloud Run'],
+    title: 'God-Shot',
+    short: 'Re-shoot a film scene from a new angle',
+    body: 'Turns one continuous film shot into a verified overhead map of the room, actors and camera, then re-shoots the scene from a new angle. Code turns the map into yes/no checks that a verifier scores against real frames, and failed elements are repaired for up to three rounds before you edit the map. Across 88 AI re-shoots over five camera moves, each kept 86% of its continuity items on average: people, outfits, props, set and the new angle.',
+    linkLabel: 'github ↗',
+    href: 'https://github.com/prajeshkumarg/God-Shot',
+    diagram: 'god-shot',
+  },
+  {
     tags: ['C++', 'MLIR', 'LLVM', 'JIT'],
     title: 'MiniTensorCompiler',
     short: 'Tensor language to LLVM',

@@ -9,8 +9,9 @@ import MiniTensorCompiler from './MiniTensorCompiler';
 import AnyLang from './AnyLang';
 import SplatRenderer from './SplatRenderer';
 import AffinityRouter from './AffinityRouter';
+import GodShot from './GodShot';
 
-export type DiagramKey = 'repo-scout' | 'mini-tensor-compiler' | 'anylang' | 'splat-renderer' | 'affinity-router';
+export type DiagramKey = 'repo-scout' | 'mini-tensor-compiler' | 'anylang' | 'splat-renderer' | 'affinity-router' | 'god-shot';
 
 export const diagrams: Record<DiagramKey, ComponentType> = {
   'repo-scout': RepoScout,
@@ -18,4 +19,5 @@ export const diagrams: Record<DiagramKey, ComponentType> = {
   anylang: AnyLang,
   'splat-renderer': SplatRenderer,
   'affinity-router': AffinityRouter,
+  'god-shot': GodShot,
 };
