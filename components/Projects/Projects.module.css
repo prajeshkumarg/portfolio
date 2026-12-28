@@ -26,8 +26,9 @@
 }
 
 .item {
+  position: relative;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 20px;
   padding: clamp(18px, 2.4vh, 28px) 0;
@@ -43,6 +44,43 @@
 .item[data-active='true'],
 .item:hover {
   color: var(--accent);
+}
+
+/* the active row: a jade bar on its left edge, the text nudged clear of it */
+.item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 3px;
+  height: 0;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: translateY(-50%);
+  transition: height var(--t-fast) var(--ease-out);
+}
+
+.item[data-active='true']::before {
+  height: 56%;
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  transition: transform var(--t-fast) var(--ease-out);
+}
+
+.item[data-active='true'] .titles {
+  transform: translateX(18px);
+}
+
+/* the one-line summary under each name, quiet until hovered */
+.short {
+  color: var(--muted);
+  font-size: var(--step-small);
+  line-height: 1.3;
 }
 
 .name {
@@ -68,12 +106,38 @@
    sticky): it scrolls with the page like everything else. */
 .preview {
   align-self: center;
+  display: grid;
 }
 
+/* every panel shares the one cell; only the active one is visible */
 .previewInner {
+  grid-area: 1 / 1;
   display: flex;
   flex-direction: column;
   gap: 18px;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.previewInner[data-active='true'] {
+  visibility: visible;
+  opacity: 1;
+  animation: vizFade 0.4s var(--ease-out);
+}
+
+/* a fixed box at the tallest diagram's ratio (800×552); shorter diagrams
+   sit centred inside it */
+.frame {
+  display: flex;
+  align-items: center;
+  aspect-ratio: 800 / 552;
+  width: 100%;
+}
+
+.frame svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* the diagram fills the card */
@@ -171,8 +235,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .viz svg {
+  .viz svg,
+  .previewInner[data-active='true'] {
     animation: none;
+  }
+
+  .item::before,
+  .titles {
+    transition: none;
   }
 
   .vizActive :global(.vizEdge) {

@@ -1,8 +1,8 @@
 "use client";
 
 /*
- * Projects — a split index/preview. Left: the list of project names. Right: a
- * preview, centred beside the list, that shows the hovered (or focused) project's architecture
+ * Projects — a split index/preview. Left: the list of project names, each with
+ * its short line. Right: a fixed-size preview, centred beside the list, that shows the hovered (or focused) project's architecture
  * diagram, its one-line description and its stack. Defaults to the first
  * project; the preview follows hover/focus on desktop. On phone it collapses
  * to stacked rows, each with its own inline diagram, so nothing depends on
@@ -20,8 +20,6 @@ import styles from "./Projects.module.css";
 
 export default function Projects() {
   const [active, setActive] = useState(0);
-  const current = projects[active];
-  const CurrentDiagram = diagrams[current.diagram];
 
   return (
     <section
@@ -53,7 +51,10 @@ export default function Projects() {
                       onMouseEnter={() => setActive(i)}
                       onFocus={() => setActive(i)}
                     >
-                      <span className={styles.name}>{p.title}</span>
+                      <span className={styles.titles}>
+                        <span className={styles.name}>{p.title}</span>
+                        <span className={styles.short}>{p.short}</span>
+                      </span>
                       <span className={styles.arrow} aria-hidden="true">
                         ↗
                       </span>
@@ -67,7 +68,10 @@ export default function Projects() {
                       onMouseEnter={() => setActive(i)}
                       onFocus={() => setActive(i)}
                     >
-                      <span className={styles.name}>{p.title}</span>
+                      <span className={styles.titles}>
+                        <span className={styles.name}>{p.title}</span>
+                        <span className={styles.short}>{p.short}</span>
+                      </span>
                     </div>
                   )}
                   {/* phone-only inline preview for this project */}
@@ -85,17 +89,31 @@ export default function Projects() {
             })}
           </ol>
 
-          {/* right: the preview of the active project */}
+          {/* right: the preview. Every project's panel is stacked in one grid
+              cell and only the active one is shown, so the column is always
+              as tall as the largest panel and never moves when you switch. */}
           <div className={styles.preview} aria-hidden="true">
-            <div className={styles.previewInner}>
-              <div className={`${styles.viz} ${styles.vizActive}`}>
-                <CurrentDiagram key={current.title} />
-              </div>
-              <p className={styles.caption}>{current.body}</p>
-              {current.tags.length ? (
-                <p className={styles.stack}>{current.tags.join(" · ")}</p>
-              ) : null}
-            </div>
+            {projects.map((p, i) => {
+              const Diagram = diagrams[p.diagram];
+              const on = i === active;
+              return (
+                <div
+                  key={p.title}
+                  className={styles.previewInner}
+                  data-active={on ? "true" : undefined}
+                >
+                  <div
+                    className={`${styles.frame} ${on ? styles.vizActive : ""}`}
+                  >
+                    <Diagram />
+                  </div>
+                  <p className={styles.caption}>{p.body}</p>
+                  {p.tags.length ? (
+                    <p className={styles.stack}>{p.tags.join(" · ")}</p>
+                  ) : null}
+                </div>
+              );
+            })}
           </div>
         </div>
 
