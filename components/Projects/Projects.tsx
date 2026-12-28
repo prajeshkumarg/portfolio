@@ -2,7 +2,7 @@
 
 /*
  * Projects — a split index/preview. Left: the list of project names. Right: a
- * sticky preview that shows the hovered (or focused) project's architecture
+ * preview, centred beside the list, that shows the hovered (or focused) project's architecture
  * diagram, its one-line description and its stack. Defaults to the first
  * project; the preview follows hover/focus on desktop. On phone it collapses
  * to stacked rows, each with its own inline diagram, so nothing depends on
@@ -85,7 +85,7 @@ export default function Projects() {
             })}
           </ol>
 
-          {/* right: the sticky preview of the active project */}
+          {/* right: the preview of the active project */}
           <div className={styles.preview} aria-hidden="true">
             <div className={styles.previewInner}>
               <div className={`${styles.viz} ${styles.vizActive}`}>

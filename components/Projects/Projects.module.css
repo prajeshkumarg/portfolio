@@ -1,4 +1,4 @@
-/* Projects — split index (left) + sticky diagram preview (right). */
+/* Projects — split index (left) + diagram preview (right), centred on each other. */
 
 .section {
   padding-block: var(--gap-section) 0; /* the gap sits above each section, once */
@@ -64,14 +64,10 @@
   transform: translate(2px, -2px);
 }
 
-/* right: the sticky preview. Lifted up so the diagram's top sits near the
-   "Things I have built" heading rather than dropping to the first row — the
-   gap above it otherwise reads oddly against the left column. On desktop the
-   negative margin pulls it over the heading row; it stays sticky below that. */
+/* right: the preview, centred vertically against the list. Static (not
+   sticky): it scrolls with the page like everything else. */
 .preview {
-  position: sticky;
-  top: clamp(40px, 12vh, 120px);
-  margin-top: calc(-1 * (var(--step-mid) + clamp(32px, 4.5vh, 56px)));
+  align-self: center;
 }
 
 .previewInner {
@@ -161,7 +157,7 @@
     gap: 0;
   }
 
-  /* no sticky preview on phone — each row shows its own diagram inline */
+  /* no side preview on phone — each row shows its own diagram inline */
   .preview {
     display: none;
   }
