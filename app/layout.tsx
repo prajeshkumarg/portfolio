@@ -73,7 +73,7 @@ const personSchema = {
   jobTitle: 'Software Engineer',
   email: `mailto:${site.email}`,
   image: `${site.url}/image.png`,
-  sameAs: [site.githubHref, site.linkedinHref, site.blogHref],
+  sameAs: [site.githubHref, site.linkedinHref],
   alumniOf: [
     { '@type': 'CollegeOrUniversity', name: 'NYU Courant Institute of Mathematical Sciences' },
     { '@type': 'CollegeOrUniversity', name: 'Vellore Institute of Technology' },

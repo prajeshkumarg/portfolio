@@ -33,7 +33,7 @@ function build(): string {
   lines.push(`- [Portfolio](${site.url})`);
   lines.push(`- [GitHub](${site.githubHref})`);
   lines.push(`- [LinkedIn](${site.linkedinHref})`);
-  lines.push(`- [Blog](${site.blogHref})`);
+  lines.push(`- [Blog](${site.url}${site.blogHref})`);
   lines.push(`- [Résumé](${site.url}${site.resumeHref})`);
   lines.push(`- Email: ${site.email}`);
   lines.push('');
@@ -47,7 +47,9 @@ function build(): string {
 
   lines.push('## Projects');
   for (const p of projects) {
-    lines.push(`- [${p.title}](${p.href}) — ${p.short}. ${p.body} Stack: ${p.tags.join(', ')}.`);
+    const name = p.href ? `[${p.title}](${p.href})` : p.title;
+    const stack = p.tags.length ? ` Stack: ${p.tags.join(', ')}.` : '';
+    lines.push(`- ${name} — ${p.short}. ${p.body}${stack}`);
   }
   lines.push('');
 

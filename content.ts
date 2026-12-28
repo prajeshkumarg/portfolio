@@ -11,7 +11,9 @@ export const site = {
   url: 'https://prajesh.tech',
   email: 'prajeshkumarg@gmail.com',
   resumeHref: '/resume.pdf',
-  blogHref: 'https://blog-praj3sh.web.app',
+  blogHref: '/blog',
+  /** The old Hugo blog; its pages redirect to /blog (see CLAUDE.md, Blog). */
+  oldBlogHref: 'https://blog-praj3sh.web.app',
   githubHref: 'https://github.com/prajeshkumarg',
   linkedinHref: 'https://linkedin.com/in/prajeshkumarg',
   copyright: '© 2026 Prajesh Kumar Ganesh Kumar',
@@ -44,7 +46,6 @@ export type SectionKey = keyof typeof sections;
 export const now: Now = {
   items: [
     { id: 'psp', name: 'PSP-Infer', line: 'Getting a small LLM to run on a 2008 handheld.', art: 'psp' },
-    { id: 'splat', name: 'Splat renderer', line: 'A parallel CPU renderer for 3D Gaussian splats.', art: 'splat' },
   ],
 };
 
@@ -145,6 +146,24 @@ export const projects: Project[] = [
     diagram: 'repo-scout',
   },
   {
+    tags: ['Python', 'FastAPI', 'vLLM', 'QLoRA', 'Llama 3.1', 'Slurm'],
+    title: 'Affinity-Router',
+    short: 'Cache-aware multi-LoRA routing',
+    body: 'Routes chats across two GPUs serving one Llama 3.1 8B with finance and coding LoRA adapters, sending follow-up turns back to the GPU that holds their prefix cache. On coding-heavy traffic 86% of requests met the latency SLO versus 15% for a static split, and two GPUs gave 1.83× the capacity of one.',
+    linkLabel: 'github ↗',
+    href: 'https://github.com/prajeshkumarg/Affinity-Router',
+    diagram: 'affinity-router',
+  },
+  {
+    tags: ['Python', 'FastAPI', 'Gemini', 'Depth Anything V2', 'MediaPipe', 'Cloud Run'],
+    title: 'God-Shot',
+    short: 'Re-shoot a film scene from a new angle',
+    body: 'Turns one film shot into a verified overhead map of the room, actors and camera, then re-shoots the scene from a new angle. Across 88 AI re-shoots, each kept 86% of its continuity on average.',
+    linkLabel: 'github ↗',
+    href: 'https://github.com/prajeshkumarg/God-Shot',
+    diagram: 'god-shot',
+  },
+  {
     tags: ['C++', 'MLIR', 'LLVM', 'JIT'],
     title: 'MiniTensorCompiler',
     short: 'Tensor language to LLVM',
@@ -161,6 +180,15 @@ export const projects: Project[] = [
     linkLabel: 'github ↗',
     href: 'https://github.com/prajeshkumarg/anylang',
     diagram: 'anylang',
+  },
+  {
+    tags: ['C++17', 'ParlayLib', 'Fork-join', '3D Gaussian splatting'],
+    title: 'fork-join-splat',
+    short: 'Parallel Gaussian splat renderer',
+    body: 'A fork-join C++ port of the 3D Gaussian splatting rasterizer that renders 67× faster than the sequential CPU version, with every frame bit-identical to it.',
+    linkLabel: 'github ↗',
+    href: 'https://github.com/prajeshkumarg/fork-join-splat',
+    diagram: 'splat-renderer',
   },
 ];
 
@@ -223,7 +251,7 @@ export const education: Education[] = [
 export const writing = {
   title: 'Notes on compilers and systems',
   body: 'I write about MLIR dialect design, dataflow analysis, and the CTF challenges I work through with OSIRIS Lab.',
-  linkLabel: 'blog-praj3sh ↗',
+  linkLabel: 'prajesh.tech/blog ↗',
   href: site.blogHref,
 };
 
@@ -241,7 +269,7 @@ export const contactLinks = [
   { label: 'Résumé', value: 'resume.pdf', href: site.resumeHref },
   { label: 'GitHub', value: 'prajeshkumarg', href: site.githubHref },
   { label: 'LinkedIn', value: 'in/prajeshkumarg', href: site.linkedinHref },
-  { label: 'Blog', value: 'blog-praj3sh', href: site.blogHref },
+  { label: 'Blog', value: 'prajesh.tech/blog', href: site.blogHref },
 ];
 
 /** The phone's single row of contact links (each a 44px tap target). */
@@ -251,3 +279,24 @@ export const contactRow = [
   { label: 'LinkedIn', href: site.linkedinHref },
   { label: 'Email', href: `mailto:${site.email}` },
 ];
+
+/** Blog chrome copy (/blog, posts, tag pages, RSS). Post content lives in content/blog/. */
+export const blogCopy = {
+  title: 'Writing',
+  intro: 'Notes on systems, security, and the occasional song.',
+  home: 'Prajesh Kumar',
+  allPosts: 'All posts',
+  tocLabel: 'On this page',
+  published: 'Published',
+  updated: 'Updated',
+  reading: 'Reading time',
+  tags: 'Tags',
+  minRead: (n: number) => `${n} min read`,
+  tagTitle: (tag: string) => `Tagged “${tag}”`,
+  tagCount: (n: number) => (n === 1 ? '1 post' : `${n} posts`),
+  previous: 'Previous',
+  next: 'Next',
+  draft: 'Draft',
+  scheduled: 'Scheduled',
+  empty: 'Nothing published yet.',
+};

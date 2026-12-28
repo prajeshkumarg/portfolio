@@ -9,6 +9,10 @@
  * House rules enforced by the skill's inspector: no gradients, no glass, no
  * shadows at rest (bar the hero cards, --shadow-hero-rest), no eyebrows, no mono, no index numbers, no thin rules,
  * no styled accent word, two lines max on every headline.
+ *
+ * Blog exceptions (/blog): 1px --hairline rules between list rows and metadata
+ * rows, numbered table-of-contents entries (the sections are a real sequence),
+ * and a system monospace (--font-code) for code only.
  */
 
 :root {
@@ -60,6 +64,8 @@
 
   /* ---- type: Switzer, one face ---- */
   --font: 'Switzer', system-ui, -apple-system, sans-serif;
+  /* code only (blog posts): the system monospace, no extra web font */
+  --font-code: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
 
   /* six steps — one very large, one small, little between; --step-small is for
    quiet chrome (footer, nav) only, card text starts at --step-card */
@@ -167,12 +173,31 @@ footer {
   z-index: 1;
 }
 
-/* phones (<=600px): tighter rhythm, smaller section headings, 16px+ reading text */
+/* Every section below the hero sets its type 15% smaller than the hero does: the
+   steps are re-declared here at 0.85x, and the few component sizes that are not
+   tokens multiply by --type-scale. The hero (outside <main>) keeps full size. */
+main {
+  font-size: var(--step-body); /* running text inherits the smaller body step */
+  --type-scale: 0.85;
+  --step-small: calc(clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem) * var(--type-scale));
+  --step-card: calc(clamp(0.9375rem, 0.91rem + 0.1vw, 1rem) * var(--type-scale));
+  --step-body: calc(clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem) * var(--type-scale));
+  --step-lead: calc(clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem) * var(--type-scale));
+  --step-mid: calc(clamp(2rem, 1.3rem + 3.2vw, 4rem) * var(--type-scale));
+  --step-display: calc(clamp(3.25rem, 1.2rem + 9vw, 9rem) * var(--type-scale));
+}
+
+/* phones (<=600px): tighter rhythm, smaller section headings */
 @media (max-width: 600px) {
   :root {
     --gap-section: 64px;
     --step-mid: 1.75rem;
     --step-card: 1rem;
+  }
+
+  main {
+    --step-mid: calc(1.75rem * var(--type-scale));
+    --step-card: calc(1rem * var(--type-scale));
   }
 }
 

@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
 /*
- * Projects — a split index/preview. Left: the list of project names. Right: a
- * sticky preview that shows the hovered (or focused) project's architecture
+ * Projects — a split index/preview. Left: the list of project names, each with
+ * its short line. Right: a fixed-size preview, centred beside the list, that shows the hovered (or focused) project's architecture
  * diagram, its one-line description and its stack. Defaults to the first
  * project; the preview follows hover/focus on desktop. On phone it collapses
  * to stacked rows, each with its own inline diagram, so nothing depends on
@@ -13,18 +13,20 @@
  * pulse; motion is disabled under prefers-reduced-motion in the CSS.
  */
 
-import { useState } from 'react';
-import { projects, projectsCopy } from '@/content';
-import { diagrams } from './diagrams';
-import styles from './Projects.module.css';
+import { useState } from "react";
+import { projects, projectsCopy } from "@/content";
+import { diagrams } from "./diagrams";
+import styles from "./Projects.module.css";
 
 export default function Projects() {
   const [active, setActive] = useState(0);
-  const current = projects[active];
-  const CurrentDiagram = diagrams[current.diagram];
 
   return (
-    <section id="projects" className={styles.section} aria-labelledby="projects-h">
+    <section
+      id="projects"
+      className={styles.section}
+      aria-labelledby="projects-h"
+    >
       <div className="wrap">
         <h2 id="projects-h" className={styles.heading} data-reveal>
           Things I have built
@@ -37,44 +39,81 @@ export default function Projects() {
               const Diagram = diagrams[p.diagram];
               return (
                 <li key={p.title}>
-                  <a
-                    className={styles.item}
-                    href={p.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    data-umami-event="project"
-                    data-umami-event-project={p.title}
-                    data-active={i === active ? 'true' : undefined}
-                    onMouseEnter={() => setActive(i)}
-                    onFocus={() => setActive(i)}
-                  >
-                    <span className={styles.name}>{p.title}</span>
-                    <span className={styles.arrow} aria-hidden="true">
-                      ↗
-                    </span>
-                  </a>
+                  {p.href ? (
+                    <a
+                      className={styles.item}
+                      href={p.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      data-umami-event="project"
+                      data-umami-event-project={p.title}
+                      data-active={i === active ? "true" : undefined}
+                      onMouseEnter={() => setActive(i)}
+                      onFocus={() => setActive(i)}
+                    >
+                      <span className={styles.titles}>
+                        <span className={styles.name}>{p.title}</span>
+                        <span className={styles.short}>{p.short}</span>
+                      </span>
+                      <span className={styles.arrow} aria-hidden="true">
+                        ↗
+                      </span>
+                    </a>
+                  ) : (
+                    // no public link yet: still previews on hover / focus
+                    <div
+                      className={styles.item}
+                      tabIndex={0}
+                      data-active={i === active ? "true" : undefined}
+                      onMouseEnter={() => setActive(i)}
+                      onFocus={() => setActive(i)}
+                    >
+                      <span className={styles.titles}>
+                        <span className={styles.name}>{p.title}</span>
+                        <span className={styles.short}>{p.short}</span>
+                      </span>
+                    </div>
+                  )}
                   {/* phone-only inline preview for this project */}
                   <div className={styles.inline}>
                     <div className={styles.viz}>
                       <Diagram />
                     </div>
                     <p className={styles.caption}>{p.body}</p>
-                    <p className={styles.stack}>{p.tags.join(' · ')}</p>
+                    {p.tags.length ? (
+                      <p className={styles.stack}>{p.tags.join(" · ")}</p>
+                    ) : null}
                   </div>
                 </li>
               );
             })}
           </ol>
 
-          {/* right: the sticky preview of the active project */}
+          {/* right: the preview. Every project's panel is stacked in one grid
+              cell and only the active one is shown, so the column is always
+              as tall as the largest panel and never moves when you switch. */}
           <div className={styles.preview} aria-hidden="true">
-            <div className={styles.previewInner}>
-              <div className={`${styles.viz} ${styles.vizActive}`}>
-                <CurrentDiagram key={current.title} />
-              </div>
-              <p className={styles.caption}>{current.body}</p>
-              <p className={styles.stack}>{current.tags.join(' · ')}</p>
-            </div>
+            {projects.map((p, i) => {
+              const Diagram = diagrams[p.diagram];
+              const on = i === active;
+              return (
+                <div
+                  key={p.title}
+                  className={styles.previewInner}
+                  data-active={on ? "true" : undefined}
+                >
+                  <div
+                    className={`${styles.frame} ${on ? styles.vizActive : ""}`}
+                  >
+                    <Diagram />
+                  </div>
+                  <p className={styles.caption}>{p.body}</p>
+                  {p.tags.length ? (
+                    <p className={styles.stack}>{p.tags.join(" · ")}</p>
+                  ) : null}
+                </div>
+              );
+            })}
           </div>
         </div>
 
@@ -90,27 +129,33 @@ export default function Projects() {
                     <span className={styles.pname}>{p.title}</span>
                     <span className={styles.pshort}>{p.short}</span>
                   </div>
-                  <a
-                    className={styles.plink}
-                    href={p.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    data-umami-event="project"
-                    data-umami-event-project={p.title}
-                    aria-label={`${p.title}: ${p.linkLabel}`}
-                  >
-                    <span aria-hidden="true">↗</span>
-                  </a>
+                  {p.href ? (
+                    <a
+                      className={styles.plink}
+                      href={p.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      data-umami-event="project"
+                      data-umami-event-project={p.title}
+                      aria-label={`${p.title}: ${p.linkLabel}`}
+                    >
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  ) : null}
                 </div>
                 <details className={styles.pmore}>
-                  <summary className={styles.ptoggle}>{projectsCopy.showDiagram}</summary>
+                  <summary className={styles.ptoggle}>
+                    {projectsCopy.showDiagram}
+                  </summary>
                   <div className={styles.pscroll}>
                     <div className={styles.pdiagram}>
                       <Diagram />
                     </div>
                   </div>
                   <p className={styles.caption}>{p.body}</p>
-                  <p className={styles.stack}>{p.tags.join(' · ')}</p>
+                  {p.tags.length ? (
+                    <p className={styles.stack}>{p.tags.join(" · ")}</p>
+                  ) : null}
                 </details>
               </li>
             );
